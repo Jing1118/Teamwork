@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "base_url": "https://open.bigmodel.cn/api/paas/v4",
+  "api_key": "",
+  "model": "glm-4-flash",
+  "timeout": 120,
+  "name": "Benchmark 裁判（智谱）",
+  "mode": "judge"
+}

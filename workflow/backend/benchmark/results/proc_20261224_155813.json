@@ -1,0 +1,167 @@
+{
+ "ok": true,
+ "id": "proc_20261224_155813",
+ "ts": "2026-12-24 15:58:13",
+ "elapsed_ms": 9985,
+ "project": "小助手",
+ "rounds": null,
+ "total_score": 89.6,
+ "max_score": 100,
+ "grade": "B",
+ "checks": [
+  {
+   "id": "C1",
+   "name": "流程覆盖",
+   "weight": 12,
+   "ratio": 1.0,
+   "score": 12.0,
+   "passed": true,
+   "detail": "已执行类型：architect、coding、review、test、doc；缺：无",
+   "evidence": [
+    "architect",
+    "coding",
+    "review",
+    "test",
+    "doc"
+   ]
+  },
+  {
+   "id": "C2",
+   "name": "交付物完整",
+   "weight": 12,
+   "ratio": 0.833,
+   "score": 10.0,
+   "passed": false,
+   "detail": "齐全 5/6；缺：需求文档",
+   "evidence": [
+    "需求文档：—",
+    "设计规格：final_project/design_spec.json",
+    "源码：final_project/app/db.py",
+    "测试：final_project/tests/test_integration.py",
+    "README：final_project/README.md",
+    "交付说明：delivery/交付说明.md"
+   ]
+  },
+  {
+   "id": "C3",
+   "name": "测试真实通过",
+   "weight": 20,
+   "ratio": 0.7,
+   "score": 14.0,
+   "passed": false,
+   "detail": "真跑 unittest：通过 7 / 共 10，失败 3",
+   "evidence": [
+    "C:\\Users\\joice\\Desktop\\第五组-交付包-v13\\第五组-交付包-v13\\workflow\\backend\\artifacts\\reports\\processbench\\tests-all.log"
+   ]
+  },
+  {
+   "id": "C4",
+   "name": "收敛无中断",
+   "weight": 12,
+   "ratio": 0.8,
+   "score": 9.6,
+   "passed": false,
+   "detail": "stop_reason=converged；cancelled 0 / failed 0；重试 28 次",
+   "evidence": []
+  },
+  {
+   "id": "C5",
+   "name": "人工门闭环",
+   "weight": 10,
+   "ratio": 1.0,
+   "score": 10.0,
+   "passed": true,
+   "detail": "人工门 2 个，已审批 2 个",
+   "evidence": [
+    "T-013",
+    "T-015"
+   ]
+  },
+  {
+   "id": "C6",
+   "name": "可观测性",
+   "weight": 14,
+   "ratio": 1.0,
+   "score": 14.0,
+   "passed": true,
+   "detail": "审计记录 18 条，覆盖节点 100%；9 要素字段完整度 100%",
+   "evidence": [
+    "T-018",
+    "T-017",
+    "T-016",
+    "T-015",
+    "T-014",
+    "T-013",
+    "T-012",
+    "T-011",
+    "T-010",
+    "T-009",
+    "T-008",
+    "T-007"
+   ]
+  },
+  {
+   "id": "C7",
+   "name": "缺项闭环",
+   "weight": 8,
+   "ratio": 1.0,
+   "score": 8.0,
+   "passed": true,
+   "detail": "缺项 0 条，其中待补齐 0 条",
+   "evidence": []
+  },
+  {
+   "id": "C8",
+   "name": "应用可运行",
+   "weight": 8,
+   "ratio": 1.0,
+   "score": 8.0,
+   "passed": true,
+   "detail": "集成测试通过（真起服务 + HTTP 冒烟），入口文件齐全",
+   "evidence": [
+    "test_http_flow"
+   ]
+  },
+  {
+   "id": "C9",
+   "name": "文档与可复现",
+   "weight": 4,
+   "ratio": 1.0,
+   "score": 4.0,
+   "passed": true,
+   "detail": "具备 5/5：README、Makefile、requirements、manifest、交付清单",
+   "evidence": []
+  }
+ ],
+ "summary": {
+  "tasks": 18,
+  "project": "",
+  "graph_source": "archive:RUN-20261224-153422",
+  "tests": {
+   "total": 10,
+   "passed": 7,
+   "failed": 3,
+   "ok": false
+  },
+  "total_score": 89.6,
+  "grade": "B",
+  "tokens_total": 19931,
+  "cost_cny": 0.0,
+  "agent_duration_ms": 295915,
+  "gates": {
+   "total": 2,
+   "approved": 2
+  },
+  "cancelled": 0,
+  "failed": 0,
+  "retries": 28,
+  "stop_reason": "converged"
+ },
+ "judge": {
+  "ok": false,
+  "awaiting_api": true,
+  "error": "Benchmark 模型未启用（benchmark_config.json: enabled=false）",
+  "message": "已执行到「Benchmark 测试节点」：需要调用 Benchmark 模型进行评测。请创建并提供 Benchmark 模型的 API（base_url / api_key / model），可在「📊 测试 → Benchmark 模型」或直接编辑 benchmark_config.json 填入，保存即热加载生效。"
+ },
+ "markdown": "# 流水线基准评测报告 · 小助手\n\n- 报告 ID：`proc_20261224_155813`\n- 时间：2026-12-24 15:58:13　耗时：9985ms\n- 总分：**89.6 / 100**（等级 B）\n- 任务图来源：archive:RUN-20261224-153422\n- 口径：9 个固定维度 + 确定性证据（子进程真跑测试 / 真读产物 / 真查审计台账）加权\n\n## 维度得分\n\n| 维度 | 权重 | 得分 | 结论 | 证据 |\n| --- | --- | --- | --- | --- |\n| C1 流程覆盖 | 12 | 12.0 | 通过 | 已执行类型：architect、coding、review、test、doc；缺：无 |\n| C2 交付物完整 | 12 | 10.0 | 未满分 | 齐全 5/6；缺：需求文档 |\n| C3 测试真实通过 | 20 | 14.0 | 未满分 | 真跑 unittest：通过 7 / 共 10，失败 3 |\n| C4 收敛无中断 | 12 | 9.6 | 未满分 | stop_reason=converged；cancelled 0 / failed 0；重试 28 次 |\n| C5 人工门闭环 | 10 | 10.0 | 通过 | 人工门 2 个，已审批 2 个 |\n| C6 可观测性 | 14 | 14.0 | 通过 | 审计记录 18 条，覆盖节点 100%；9 要素字段完整度 100% |\n| C7 缺项闭环 | 8 | 8.0 | 通过 | 缺项 0 条，其中待补齐 0 条 |\n| C8 应用可运行 | 8 | 8.0 | 通过 | 集成测试通过（真起服务 + HTTP 冒烟），入口文件齐全 |\n| C9 文档与可复现 | 4 | 4.0 | 通过 | 具备 5/5：README、Makefile、requirements、manifest、交付清单 |\n\n## 过程指标\n\n- 任务：18 个；cancelled 0 / failed 0；重试 28 次；stop_reason=converged\n- 测试：通过 7 / 共 10，失败 3\n- 人工门：2 个，已审批 2 个\n- 模型消耗：token 19931，估算成本 ¥0.0，节点耗时合计 295915ms\n\n## 第三方裁判模型评分（可选）\n\n- 未评分：Benchmark 模型未启用（benchmark_config.json: enabled=false）"
+}

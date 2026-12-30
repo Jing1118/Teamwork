@@ -1,0 +1,1852 @@
+{
+ "graph": {
+  "nodes": [
+   {
+    "id": "T-001",
+    "name": "解析设计规格文档，抽取工作项清单",
+    "type": "architect",
+    "phase": "阶段一 需求与设计确认",
+    "deps": [],
+    "assignee_type": "architect",
+    "status": "pending",
+    "priority": "P0",
+    "artifact": "工作项清单 workitems.json",
+    "dod": "覆盖设计规格全部条目，无遗漏、无臆造",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "读取设计规格，产出结构化工作项清单（WorkItem），作为 WBS 分解的唯一输入。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-002",
+    "name": "复核需求规格与验收标准可测性",
+    "type": "review",
+    "phase": "阶段一 需求与设计确认",
+    "deps": [
+     "T-001"
+    ],
+    "assignee_type": "review",
+    "status": "pending",
+    "priority": "P0",
+    "artifact": "评审确认记录",
+    "dod": "每条验收标准可测（有明确判据），结论 pass",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "逐条复核验收标准是否可测，不可测的条目打回。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-003",
+    "name": "系统架构与技术选型说明",
+    "type": "architect",
+    "phase": "阶段二 架构与骨架",
+    "deps": [
+     "T-001"
+    ],
+    "assignee_type": "architect",
+    "status": "pending",
+    "priority": "P0",
+    "artifact": "架构说明文档",
+    "dod": "模块划分明确，技术栈与依赖版本确定",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "确定四层架构落地方式与前后端技术栈。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-004",
+    "name": "项目骨架与模块目录搭建",
+    "type": "coding",
+    "phase": "阶段二 架构与骨架",
+    "deps": [
+     "T-003"
+    ],
+    "assignee_type": "coding",
+    "status": "pending",
+    "priority": "P0",
+    "artifact": "可运行的空项目骨架",
+    "dod": "backend/frontend 目录就位，服务能启动",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "建立统一工程目录，确定 main.py 入口与装配方式。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-005",
+    "name": "数据模型与 trace.json 结构定义",
+    "type": "coding",
+    "phase": "阶段二 架构与骨架",
+    "deps": [
+     "T-003"
+    ],
+    "assignee_type": "coding",
+    "status": "pending",
+    "priority": "P0",
+    "artifact": "数据模型定义 + 序列化实现",
+    "dod": "TaskGraph 可 to_dict/from_dict，trace 可序列化",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "对齐 TaskNode / TaskGraph / Event 三个数据结构。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-006",
+    "name": "LLM 抽象层（Mock / OpenAI 双模式）",
+    "type": "coding",
+    "phase": "阶段三 核心编码",
+    "deps": [
+     "T-004",
+     "T-005"
+    ],
+    "assignee_type": "coding",
+    "status": "pending",
+    "priority": "P0",
+    "artifact": "llm.py",
+    "dod": "MockLLM 与真实模型可切换，异常自动回退",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "统一的 generate / generate_structured 接口。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-007",
+    "name": "Agent 基类与六类职能 Agent 实现",
+    "type": "coding",
+    "phase": "阶段三 核心编码",
+    "deps": [
+     "T-004"
+    ],
+    "assignee_type": "coding",
+    "status": "pending",
+    "priority": "P0",
+    "artifact": "agents.py",
+    "dod": "六类 Agent 可实例化、可认领、可执行",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "architect / coding / review / test / doc / integrate 六类智能体。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-008",
+    "name": "对抗辩论与仲裁子流程",
+    "type": "coding",
+    "phase": "阶段三 核心编码",
+    "deps": [
+     "T-007"
+    ],
+    "assignee_type": "coding",
+    "status": "pending",
+    "priority": "P0",
+    "artifact": "debate 子流程模块",
+    "dod": "收敛判据生效（置信度 0.7 / 最多 3 轮）",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "多方案对抗辩论 + 仲裁收敛。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-009",
+    "name": "盲投聚合与三方评价门禁",
+    "type": "coding",
+    "phase": "阶段三 核心编码",
+    "deps": [
+     "T-007"
+    ],
+    "assignee_type": "coding",
+    "status": "pending",
+    "priority": "P0",
+    "artifact": "门禁规则模块",
+    "dod": "门禁 fail 能触发回退，pass 才放行",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "盲投聚合打分 + 三方评价门禁裁决。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-010",
+    "name": "编排层：阶段流转与回退回路",
+    "type": "coding",
+    "phase": "阶段三 核心编码",
+    "deps": [
+     "T-006",
+     "T-008",
+     "T-009"
+    ],
+    "assignee_type": "coding",
+    "status": "pending",
+    "priority": "P0",
+    "artifact": "engine.py",
+    "dod": "六阶段全链路跑通，含失败回退与重试",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "调度循环：处理变更→重算就绪→派发→收敛判定。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-011",
+    "name": "核心模块代码评审",
+    "type": "review",
+    "phase": "阶段三 核心编码",
+    "deps": [
+     "T-010"
+    ],
+    "assignee_type": "review",
+    "status": "pending",
+    "priority": "P1",
+    "artifact": "评审意见清单",
+    "dod": "意见条目化、可关闭",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "对编排层与 Agent 层做一次完整评审。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-012",
+    "name": "按评审意见修复",
+    "type": "coding",
+    "phase": "阶段三 核心编码",
+    "deps": [
+     "T-011"
+    ],
+    "assignee_type": "coding",
+    "status": "pending",
+    "priority": "P1",
+    "artifact": "修复记录",
+    "dod": "评审意见全部闭环",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "逐条修复并回评。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-013",
+    "name": "单元测试与流水线集成测试",
+    "type": "test",
+    "phase": "阶段四 测试验收",
+    "deps": [
+     "T-012"
+    ],
+    "assignee_type": "test",
+    "status": "pending",
+    "priority": "P1",
+    "artifact": "测试报告",
+    "dod": "用例全部通过，覆盖率达标",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "单测 + 端到端集成测试。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-014",
+    "name": "缺陷修复回归",
+    "type": "coding",
+    "phase": "阶段四 测试验收",
+    "deps": [
+     "T-013"
+    ],
+    "assignee_type": "coding",
+    "status": "pending",
+    "priority": "P1",
+    "artifact": "缺陷清单（清零）",
+    "dod": "遗留缺陷为 0",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "修复测试暴露的缺陷并回归。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-015",
+    "name": "评估指标验证：可测率 / 覆盖率 / reward",
+    "type": "test",
+    "phase": "阶段四 测试验收",
+    "deps": [
+     "T-014"
+    ],
+    "assignee_type": "test",
+    "status": "pending",
+    "priority": "P1",
+    "artifact": "指标报告",
+    "dod": "可测率与覆盖率均达标",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "跑指标脚本，输出对比报告。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-016",
+    "name": "用户手册与部署说明",
+    "type": "doc",
+    "phase": "阶段五 交付归档",
+    "deps": [
+     "T-014"
+    ],
+    "assignee_type": "doc",
+    "status": "pending",
+    "priority": "P2",
+    "artifact": "用户手册 + 部署说明",
+    "dod": "按手册可完成部署与演示",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "交付文档：安装、启动、演示步骤。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-017",
+    "name": "trace 轨迹数据样例导出",
+    "type": "doc",
+    "phase": "阶段五 交付归档",
+    "deps": [
+     "T-015"
+    ],
+    "assignee_type": "doc",
+    "status": "pending",
+    "priority": "P2",
+    "artifact": "trace 样例文件",
+    "dod": "样例可复盘一次完整调度过程",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "导出 events.jsonl 并整理说明。",
+    "children": [],
+    "meta": {}
+   },
+   {
+    "id": "T-018",
+    "name": "交付验收评审",
+    "type": "review",
+    "phase": "阶段五 交付归档",
+    "deps": [
+     "T-016",
+     "T-017"
+    ],
+    "assignee_type": "review",
+    "status": "pending",
+    "priority": "P2",
+    "artifact": "验收结论",
+    "dod": "结论为通过（或列出打回项）",
+    "attempts": 0,
+    "one_shot": false,
+    "description": "整体验收：功能、演示、文档三部分。",
+    "children": [],
+    "meta": {}
+   }
+  ],
+  "edges": [
+   {
+    "from": "T-001",
+    "to": "T-002",
+    "type": "logic"
+   },
+   {
+    "from": "T-001",
+    "to": "T-003",
+    "type": "logic"
+   },
+   {
+    "from": "T-003",
+    "to": "T-004",
+    "type": "logic"
+   },
+   {
+    "from": "T-003",
+    "to": "T-005",
+    "type": "logic"
+   },
+   {
+    "from": "T-004",
+    "to": "T-006",
+    "type": "logic"
+   },
+   {
+    "from": "T-005",
+    "to": "T-006",
+    "type": "logic"
+   },
+   {
+    "from": "T-004",
+    "to": "T-007",
+    "type": "logic"
+   },
+   {
+    "from": "T-007",
+    "to": "T-008",
+    "type": "logic"
+   },
+   {
+    "from": "T-007",
+    "to": "T-009",
+    "type": "logic"
+   },
+   {
+    "from": "T-006",
+    "to": "T-010",
+    "type": "logic"
+   },
+   {
+    "from": "T-008",
+    "to": "T-010",
+    "type": "logic"
+   },
+   {
+    "from": "T-009",
+    "to": "T-010",
+    "type": "logic"
+   },
+   {
+    "from": "T-010",
+    "to": "T-011",
+    "type": "logic"
+   },
+   {
+    "from": "T-011",
+    "to": "T-012",
+    "type": "logic"
+   },
+   {
+    "from": "T-012",
+    "to": "T-013",
+    "type": "logic"
+   },
+   {
+    "from": "T-013",
+    "to": "T-014",
+    "type": "logic"
+   },
+   {
+    "from": "T-014",
+    "to": "T-015",
+    "type": "logic"
+   },
+   {
+    "from": "T-014",
+    "to": "T-016",
+    "type": "logic"
+   },
+   {
+    "from": "T-015",
+    "to": "T-017",
+    "type": "logic"
+   },
+   {
+    "from": "T-016",
+    "to": "T-018",
+    "type": "logic"
+   },
+   {
+    "from": "T-017",
+    "to": "T-018",
+    "type": "logic"
+   }
+  ],
+  "phases": [
+   {
+    "phase_id": "P1",
+    "name": "阶段一 需求与设计确认",
+    "tasks": [
+     "T-001",
+     "T-002"
+    ],
+    "total": 2,
+    "done": 0,
+    "percent": 0.0
+   },
+   {
+    "phase_id": "P2",
+    "name": "阶段二 架构与骨架",
+    "tasks": [
+     "T-003",
+     "T-004",
+     "T-005"
+    ],
+    "total": 3,
+    "done": 0,
+    "percent": 0.0
+   },
+   {
+    "phase_id": "P3",
+    "name": "阶段三 核心编码",
+    "tasks": [
+     "T-006",
+     "T-007",
+     "T-008",
+     "T-009",
+     "T-010",
+     "T-011",
+     "T-012"
+    ],
+    "total": 7,
+    "done": 0,
+    "percent": 0.0
+   },
+   {
+    "phase_id": "P4",
+    "name": "阶段四 测试验收",
+    "tasks": [
+     "T-013",
+     "T-014",
+     "T-015"
+    ],
+    "total": 3,
+    "done": 0,
+    "percent": 0.0
+   },
+   {
+    "phase_id": "P5",
+    "name": "阶段五 交付归档",
+    "tasks": [
+     "T-016",
+     "T-017",
+     "T-018"
+    ],
+    "total": 3,
+    "done": 0,
+    "percent": 0.0
+   }
+  ],
+  "version": 1,
+  "progress": {
+   "total": 18,
+   "done": 0,
+   "cancelled": 0,
+   "percent": 0.0,
+   "by_status": {
+    "pending": 18,
+    "ready": 0,
+    "claimed": 0,
+    "running": 0,
+    "review": 0,
+    "done": 0,
+    "failed": 0,
+    "cancelled": 0
+   },
+   "one_shot": 0
+  }
+ },
+ "canvas": {
+  "nodes": [
+   {
+    "id": "__start__",
+    "type": "PASSNODE",
+    "position": {
+     "x": 400,
+     "y": 40
+    },
+    "data": {
+     "id": "__start__",
+     "name": "项目启动",
+     "status": "done",
+     "type": "start",
+     "doneCount": 1,
+     "totalCount": 1,
+     "statusLabel": "已完成",
+     "description": "编排流程起点"
+    }
+   },
+   {
+    "id": "T-001",
+    "type": "VERIFYNODE",
+    "position": {
+     "x": 400,
+     "y": 190
+    },
+    "data": {
+     "id": "T-001",
+     "name": "解析设计规格文档，抽取工作项清单",
+     "type": "architect",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "读取设计规格，产出结构化工作项清单（WorkItem），作为 WBS 分解的唯一输入。",
+     "phase": "阶段一 需求与设计确认",
+     "priority": "P0",
+     "priorityLabel": "high",
+     "assignee_type": "architect",
+     "artifact": "工作项清单 workitems.json",
+     "dod": "覆盖设计规格全部条目，无遗漏、无臆造",
+     "attempts": 0,
+     "deps": [],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-002",
+    "type": "DECISIONNODE",
+    "position": {
+     "x": 280,
+     "y": 340
+    },
+    "data": {
+     "id": "T-002",
+     "name": "复核需求规格与验收标准可测性",
+     "type": "review",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "逐条复核验收标准是否可测，不可测的条目打回。",
+     "phase": "阶段一 需求与设计确认",
+     "priority": "P0",
+     "priorityLabel": "high",
+     "assignee_type": "review",
+     "artifact": "评审确认记录",
+     "dod": "每条验收标准可测（有明确判据），结论 pass",
+     "attempts": 0,
+     "deps": [
+      "T-001"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-003",
+    "type": "VERIFYNODE",
+    "position": {
+     "x": 520,
+     "y": 340
+    },
+    "data": {
+     "id": "T-003",
+     "name": "系统架构与技术选型说明",
+     "type": "architect",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "确定四层架构落地方式与前后端技术栈。",
+     "phase": "阶段二 架构与骨架",
+     "priority": "P0",
+     "priorityLabel": "high",
+     "assignee_type": "architect",
+     "artifact": "架构说明文档",
+     "dod": "模块划分明确，技术栈与依赖版本确定",
+     "attempts": 0,
+     "deps": [
+      "T-001"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-004",
+    "type": "TASKGRAPH",
+    "position": {
+     "x": 280,
+     "y": 490
+    },
+    "data": {
+     "id": "T-004",
+     "name": "项目骨架与模块目录搭建",
+     "type": "coding",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "建立统一工程目录，确定 main.py 入口与装配方式。",
+     "phase": "阶段二 架构与骨架",
+     "priority": "P0",
+     "priorityLabel": "high",
+     "assignee_type": "coding",
+     "artifact": "可运行的空项目骨架",
+     "dod": "backend/frontend 目录就位，服务能启动",
+     "attempts": 0,
+     "deps": [
+      "T-003"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-005",
+    "type": "TASKGRAPH",
+    "position": {
+     "x": 520,
+     "y": 490
+    },
+    "data": {
+     "id": "T-005",
+     "name": "数据模型与 trace.json 结构定义",
+     "type": "coding",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "对齐 TaskNode / TaskGraph / Event 三个数据结构。",
+     "phase": "阶段二 架构与骨架",
+     "priority": "P0",
+     "priorityLabel": "high",
+     "assignee_type": "coding",
+     "artifact": "数据模型定义 + 序列化实现",
+     "dod": "TaskGraph 可 to_dict/from_dict，trace 可序列化",
+     "attempts": 0,
+     "deps": [
+      "T-003"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-006",
+    "type": "TASKGRAPH",
+    "position": {
+     "x": 280,
+     "y": 640
+    },
+    "data": {
+     "id": "T-006",
+     "name": "LLM 抽象层（Mock / OpenAI 双模式）",
+     "type": "coding",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "统一的 generate / generate_structured 接口。",
+     "phase": "阶段三 核心编码",
+     "priority": "P0",
+     "priorityLabel": "high",
+     "assignee_type": "coding",
+     "artifact": "llm.py",
+     "dod": "MockLLM 与真实模型可切换，异常自动回退",
+     "attempts": 0,
+     "deps": [
+      "T-004",
+      "T-005"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-007",
+    "type": "TASKGRAPH",
+    "position": {
+     "x": 520,
+     "y": 640
+    },
+    "data": {
+     "id": "T-007",
+     "name": "Agent 基类与六类职能 Agent 实现",
+     "type": "coding",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "architect / coding / review / test / doc / integrate 六类智能体。",
+     "phase": "阶段三 核心编码",
+     "priority": "P0",
+     "priorityLabel": "high",
+     "assignee_type": "coding",
+     "artifact": "agents.py",
+     "dod": "六类 Agent 可实例化、可认领、可执行",
+     "attempts": 0,
+     "deps": [
+      "T-004"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-008",
+    "type": "TASKGRAPH",
+    "position": {
+     "x": 280,
+     "y": 790
+    },
+    "data": {
+     "id": "T-008",
+     "name": "对抗辩论与仲裁子流程",
+     "type": "coding",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "多方案对抗辩论 + 仲裁收敛。",
+     "phase": "阶段三 核心编码",
+     "priority": "P0",
+     "priorityLabel": "high",
+     "assignee_type": "coding",
+     "artifact": "debate 子流程模块",
+     "dod": "收敛判据生效（置信度 0.7 / 最多 3 轮）",
+     "attempts": 0,
+     "deps": [
+      "T-007"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-009",
+    "type": "TASKGRAPH",
+    "position": {
+     "x": 520,
+     "y": 790
+    },
+    "data": {
+     "id": "T-009",
+     "name": "盲投聚合与三方评价门禁",
+     "type": "coding",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "盲投聚合打分 + 三方评价门禁裁决。",
+     "phase": "阶段三 核心编码",
+     "priority": "P0",
+     "priorityLabel": "high",
+     "assignee_type": "coding",
+     "artifact": "门禁规则模块",
+     "dod": "门禁 fail 能触发回退，pass 才放行",
+     "attempts": 0,
+     "deps": [
+      "T-007"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-010",
+    "type": "TASKGRAPH",
+    "position": {
+     "x": 400,
+     "y": 940
+    },
+    "data": {
+     "id": "T-010",
+     "name": "编排层：阶段流转与回退回路",
+     "type": "coding",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "调度循环：处理变更→重算就绪→派发→收敛判定。",
+     "phase": "阶段三 核心编码",
+     "priority": "P0",
+     "priorityLabel": "high",
+     "assignee_type": "coding",
+     "artifact": "engine.py",
+     "dod": "六阶段全链路跑通，含失败回退与重试",
+     "attempts": 0,
+     "deps": [
+      "T-006",
+      "T-008",
+      "T-009"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-011",
+    "type": "DECISIONNODE",
+    "position": {
+     "x": 400,
+     "y": 1090
+    },
+    "data": {
+     "id": "T-011",
+     "name": "核心模块代码评审",
+     "type": "review",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "对编排层与 Agent 层做一次完整评审。",
+     "phase": "阶段三 核心编码",
+     "priority": "P1",
+     "priorityLabel": "medium",
+     "assignee_type": "review",
+     "artifact": "评审意见清单",
+     "dod": "意见条目化、可关闭",
+     "attempts": 0,
+     "deps": [
+      "T-010"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-012",
+    "type": "TASKGRAPH",
+    "position": {
+     "x": 400,
+     "y": 1240
+    },
+    "data": {
+     "id": "T-012",
+     "name": "按评审意见修复",
+     "type": "coding",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "逐条修复并回评。",
+     "phase": "阶段三 核心编码",
+     "priority": "P1",
+     "priorityLabel": "medium",
+     "assignee_type": "coding",
+     "artifact": "修复记录",
+     "dod": "评审意见全部闭环",
+     "attempts": 0,
+     "deps": [
+      "T-011"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-013",
+    "type": "GATESNODE",
+    "position": {
+     "x": 400,
+     "y": 1390
+    },
+    "data": {
+     "id": "T-013",
+     "name": "单元测试与流水线集成测试",
+     "type": "test",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "单测 + 端到端集成测试。",
+     "phase": "阶段四 测试验收",
+     "priority": "P1",
+     "priorityLabel": "medium",
+     "assignee_type": "test",
+     "artifact": "测试报告",
+     "dod": "用例全部通过，覆盖率达标",
+     "attempts": 0,
+     "deps": [
+      "T-012"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-014",
+    "type": "TASKGRAPH",
+    "position": {
+     "x": 400,
+     "y": 1540
+    },
+    "data": {
+     "id": "T-014",
+     "name": "缺陷修复回归",
+     "type": "coding",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "修复测试暴露的缺陷并回归。",
+     "phase": "阶段四 测试验收",
+     "priority": "P1",
+     "priorityLabel": "medium",
+     "assignee_type": "coding",
+     "artifact": "缺陷清单（清零）",
+     "dod": "遗留缺陷为 0",
+     "attempts": 0,
+     "deps": [
+      "T-013"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-015",
+    "type": "GATESNODE",
+    "position": {
+     "x": 280,
+     "y": 1690
+    },
+    "data": {
+     "id": "T-015",
+     "name": "评估指标验证：可测率 / 覆盖率 / reward",
+     "type": "test",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "跑指标脚本，输出对比报告。",
+     "phase": "阶段四 测试验收",
+     "priority": "P1",
+     "priorityLabel": "medium",
+     "assignee_type": "test",
+     "artifact": "指标报告",
+     "dod": "可测率与覆盖率均达标",
+     "attempts": 0,
+     "deps": [
+      "T-014"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-016",
+    "type": "TASKGRAPH",
+    "position": {
+     "x": 520,
+     "y": 1690
+    },
+    "data": {
+     "id": "T-016",
+     "name": "用户手册与部署说明",
+     "type": "doc",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "交付文档：安装、启动、演示步骤。",
+     "phase": "阶段五 交付归档",
+     "priority": "P2",
+     "priorityLabel": "low",
+     "assignee_type": "doc",
+     "artifact": "用户手册 + 部署说明",
+     "dod": "按手册可完成部署与演示",
+     "attempts": 0,
+     "deps": [
+      "T-014"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-017",
+    "type": "TASKGRAPH",
+    "position": {
+     "x": 400,
+     "y": 1840
+    },
+    "data": {
+     "id": "T-017",
+     "name": "trace 轨迹数据样例导出",
+     "type": "doc",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "导出 events.jsonl 并整理说明。",
+     "phase": "阶段五 交付归档",
+     "priority": "P2",
+     "priorityLabel": "low",
+     "assignee_type": "doc",
+     "artifact": "trace 样例文件",
+     "dod": "样例可复盘一次完整调度过程",
+     "attempts": 0,
+     "deps": [
+      "T-015"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "T-018",
+    "type": "DECISIONNODE",
+    "position": {
+     "x": 400,
+     "y": 1990
+    },
+    "data": {
+     "id": "T-018",
+     "name": "交付验收评审",
+     "type": "review",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "description": "整体验收：功能、演示、文档三部分。",
+     "phase": "阶段五 交付归档",
+     "priority": "P2",
+     "priorityLabel": "low",
+     "assignee_type": "review",
+     "artifact": "验收结论",
+     "dod": "结论为通过（或列出打回项）",
+     "attempts": 0,
+     "deps": [
+      "T-016",
+      "T-017"
+     ],
+     "one_shot": false,
+     "statusLabel": "待执行",
+     "statusColor": "gray",
+     "children": []
+    }
+   },
+   {
+    "id": "__end__",
+    "type": "PASSNODE",
+    "position": {
+     "x": 400,
+     "y": 2140
+    },
+    "data": {
+     "id": "__end__",
+     "name": "阶段交付",
+     "type": "end",
+     "status": "pending",
+     "doneCount": 0,
+     "totalCount": 1,
+     "statusLabel": "进行中",
+     "description": "编排流程终点"
+    }
+   }
+  ],
+  "edges": [
+   {
+    "id": "e-start-T-001",
+    "source": "__start__",
+    "target": "T-001",
+    "label": "logic",
+    "animated": false
+   },
+   {
+    "id": "e-T-001-T-002",
+    "source": "T-001",
+    "target": "T-002",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-001-T-003",
+    "source": "T-001",
+    "target": "T-003",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-003-T-004",
+    "source": "T-003",
+    "target": "T-004",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-003-T-005",
+    "source": "T-003",
+    "target": "T-005",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-004-T-006",
+    "source": "T-004",
+    "target": "T-006",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-005-T-006",
+    "source": "T-005",
+    "target": "T-006",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-004-T-007",
+    "source": "T-004",
+    "target": "T-007",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-007-T-008",
+    "source": "T-007",
+    "target": "T-008",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-007-T-009",
+    "source": "T-007",
+    "target": "T-009",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-006-T-010",
+    "source": "T-006",
+    "target": "T-010",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-008-T-010",
+    "source": "T-008",
+    "target": "T-010",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-009-T-010",
+    "source": "T-009",
+    "target": "T-010",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-010-T-011",
+    "source": "T-010",
+    "target": "T-011",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-011-T-012",
+    "source": "T-011",
+    "target": "T-012",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-012-T-013",
+    "source": "T-012",
+    "target": "T-013",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-013-T-014",
+    "source": "T-013",
+    "target": "T-014",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-014-T-015",
+    "source": "T-014",
+    "target": "T-015",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-014-T-016",
+    "source": "T-014",
+    "target": "T-016",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-015-T-017",
+    "source": "T-015",
+    "target": "T-017",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-016-T-018",
+    "source": "T-016",
+    "target": "T-018",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-T-017-T-018",
+    "source": "T-017",
+    "target": "T-018",
+    "label": "logic",
+    "animated": false,
+    "type": "smoothstep"
+   },
+   {
+    "id": "e-end-T-002",
+    "source": "T-002",
+    "target": "__end__",
+    "label": "logic",
+    "animated": false
+   },
+   {
+    "id": "e-end-T-018",
+    "source": "T-018",
+    "target": "__end__",
+    "label": "logic",
+    "animated": false
+   }
+  ],
+  "legend": {
+   "PASSNODE": "起点/终点",
+   "VERIFYNODE": "规格校验",
+   "GATESNODE": "质量门禁",
+   "DECISIONNODE": "评审裁决",
+   "TASKGRAPH": "任务组"
+  },
+  "version": 1
+ },
+ "tasks": [
+  {
+   "id": "T-001",
+   "name": "解析设计规格文档，抽取工作项清单",
+   "type": "architect",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "读取设计规格，产出结构化工作项清单（WorkItem），作为 WBS 分解的唯一输入。",
+   "phase": "阶段一 需求与设计确认",
+   "priority": "P0",
+   "priorityLabel": "high",
+   "assignee_type": "architect",
+   "artifact": "工作项清单 workitems.json",
+   "dod": "覆盖设计规格全部条目，无遗漏、无臆造",
+   "attempts": 0,
+   "deps": [],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-002",
+   "name": "复核需求规格与验收标准可测性",
+   "type": "review",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "逐条复核验收标准是否可测，不可测的条目打回。",
+   "phase": "阶段一 需求与设计确认",
+   "priority": "P0",
+   "priorityLabel": "high",
+   "assignee_type": "review",
+   "artifact": "评审确认记录",
+   "dod": "每条验收标准可测（有明确判据），结论 pass",
+   "attempts": 0,
+   "deps": [
+    "T-001"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-003",
+   "name": "系统架构与技术选型说明",
+   "type": "architect",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "确定四层架构落地方式与前后端技术栈。",
+   "phase": "阶段二 架构与骨架",
+   "priority": "P0",
+   "priorityLabel": "high",
+   "assignee_type": "architect",
+   "artifact": "架构说明文档",
+   "dod": "模块划分明确，技术栈与依赖版本确定",
+   "attempts": 0,
+   "deps": [
+    "T-001"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-004",
+   "name": "项目骨架与模块目录搭建",
+   "type": "coding",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "建立统一工程目录，确定 main.py 入口与装配方式。",
+   "phase": "阶段二 架构与骨架",
+   "priority": "P0",
+   "priorityLabel": "high",
+   "assignee_type": "coding",
+   "artifact": "可运行的空项目骨架",
+   "dod": "backend/frontend 目录就位，服务能启动",
+   "attempts": 0,
+   "deps": [
+    "T-003"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-005",
+   "name": "数据模型与 trace.json 结构定义",
+   "type": "coding",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "对齐 TaskNode / TaskGraph / Event 三个数据结构。",
+   "phase": "阶段二 架构与骨架",
+   "priority": "P0",
+   "priorityLabel": "high",
+   "assignee_type": "coding",
+   "artifact": "数据模型定义 + 序列化实现",
+   "dod": "TaskGraph 可 to_dict/from_dict，trace 可序列化",
+   "attempts": 0,
+   "deps": [
+    "T-003"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-006",
+   "name": "LLM 抽象层（Mock / OpenAI 双模式）",
+   "type": "coding",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "统一的 generate / generate_structured 接口。",
+   "phase": "阶段三 核心编码",
+   "priority": "P0",
+   "priorityLabel": "high",
+   "assignee_type": "coding",
+   "artifact": "llm.py",
+   "dod": "MockLLM 与真实模型可切换，异常自动回退",
+   "attempts": 0,
+   "deps": [
+    "T-004",
+    "T-005"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-007",
+   "name": "Agent 基类与六类职能 Agent 实现",
+   "type": "coding",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "architect / coding / review / test / doc / integrate 六类智能体。",
+   "phase": "阶段三 核心编码",
+   "priority": "P0",
+   "priorityLabel": "high",
+   "assignee_type": "coding",
+   "artifact": "agents.py",
+   "dod": "六类 Agent 可实例化、可认领、可执行",
+   "attempts": 0,
+   "deps": [
+    "T-004"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-008",
+   "name": "对抗辩论与仲裁子流程",
+   "type": "coding",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "多方案对抗辩论 + 仲裁收敛。",
+   "phase": "阶段三 核心编码",
+   "priority": "P0",
+   "priorityLabel": "high",
+   "assignee_type": "coding",
+   "artifact": "debate 子流程模块",
+   "dod": "收敛判据生效（置信度 0.7 / 最多 3 轮）",
+   "attempts": 0,
+   "deps": [
+    "T-007"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-009",
+   "name": "盲投聚合与三方评价门禁",
+   "type": "coding",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "盲投聚合打分 + 三方评价门禁裁决。",
+   "phase": "阶段三 核心编码",
+   "priority": "P0",
+   "priorityLabel": "high",
+   "assignee_type": "coding",
+   "artifact": "门禁规则模块",
+   "dod": "门禁 fail 能触发回退，pass 才放行",
+   "attempts": 0,
+   "deps": [
+    "T-007"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-010",
+   "name": "编排层：阶段流转与回退回路",
+   "type": "coding",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "调度循环：处理变更→重算就绪→派发→收敛判定。",
+   "phase": "阶段三 核心编码",
+   "priority": "P0",
+   "priorityLabel": "high",
+   "assignee_type": "coding",
+   "artifact": "engine.py",
+   "dod": "六阶段全链路跑通，含失败回退与重试",
+   "attempts": 0,
+   "deps": [
+    "T-006",
+    "T-008",
+    "T-009"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-011",
+   "name": "核心模块代码评审",
+   "type": "review",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "对编排层与 Agent 层做一次完整评审。",
+   "phase": "阶段三 核心编码",
+   "priority": "P1",
+   "priorityLabel": "medium",
+   "assignee_type": "review",
+   "artifact": "评审意见清单",
+   "dod": "意见条目化、可关闭",
+   "attempts": 0,
+   "deps": [
+    "T-010"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-012",
+   "name": "按评审意见修复",
+   "type": "coding",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "逐条修复并回评。",
+   "phase": "阶段三 核心编码",
+   "priority": "P1",
+   "priorityLabel": "medium",
+   "assignee_type": "coding",
+   "artifact": "修复记录",
+   "dod": "评审意见全部闭环",
+   "attempts": 0,
+   "deps": [
+    "T-011"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-013",
+   "name": "单元测试与流水线集成测试",
+   "type": "test",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "单测 + 端到端集成测试。",
+   "phase": "阶段四 测试验收",
+   "priority": "P1",
+   "priorityLabel": "medium",
+   "assignee_type": "test",
+   "artifact": "测试报告",
+   "dod": "用例全部通过，覆盖率达标",
+   "attempts": 0,
+   "deps": [
+    "T-012"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-014",
+   "name": "缺陷修复回归",
+   "type": "coding",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "修复测试暴露的缺陷并回归。",
+   "phase": "阶段四 测试验收",
+   "priority": "P1",
+   "priorityLabel": "medium",
+   "assignee_type": "coding",
+   "artifact": "缺陷清单（清零）",
+   "dod": "遗留缺陷为 0",
+   "attempts": 0,
+   "deps": [
+    "T-013"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-015",
+   "name": "评估指标验证：可测率 / 覆盖率 / reward",
+   "type": "test",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "跑指标脚本，输出对比报告。",
+   "phase": "阶段四 测试验收",
+   "priority": "P1",
+   "priorityLabel": "medium",
+   "assignee_type": "test",
+   "artifact": "指标报告",
+   "dod": "可测率与覆盖率均达标",
+   "attempts": 0,
+   "deps": [
+    "T-014"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-016",
+   "name": "用户手册与部署说明",
+   "type": "doc",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "交付文档：安装、启动、演示步骤。",
+   "phase": "阶段五 交付归档",
+   "priority": "P2",
+   "priorityLabel": "low",
+   "assignee_type": "doc",
+   "artifact": "用户手册 + 部署说明",
+   "dod": "按手册可完成部署与演示",
+   "attempts": 0,
+   "deps": [
+    "T-014"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-017",
+   "name": "trace 轨迹数据样例导出",
+   "type": "doc",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "导出 events.jsonl 并整理说明。",
+   "phase": "阶段五 交付归档",
+   "priority": "P2",
+   "priorityLabel": "low",
+   "assignee_type": "doc",
+   "artifact": "trace 样例文件",
+   "dod": "样例可复盘一次完整调度过程",
+   "attempts": 0,
+   "deps": [
+    "T-015"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  },
+  {
+   "id": "T-018",
+   "name": "交付验收评审",
+   "type": "review",
+   "status": "pending",
+   "doneCount": 0,
+   "totalCount": 1,
+   "description": "整体验收：功能、演示、文档三部分。",
+   "phase": "阶段五 交付归档",
+   "priority": "P2",
+   "priorityLabel": "low",
+   "assignee_type": "review",
+   "artifact": "验收结论",
+   "dod": "结论为通过（或列出打回项）",
+   "attempts": 0,
+   "deps": [
+    "T-016",
+    "T-017"
+   ],
+   "one_shot": false,
+   "statusLabel": "待执行",
+   "statusColor": "gray",
+   "children": []
+  }
+ ],
+ "phases": [
+  {
+   "phase_id": "P1",
+   "name": "阶段一 需求与设计确认",
+   "tasks": [
+    "T-001",
+    "T-002"
+   ],
+   "total": 2,
+   "done": 0,
+   "percent": 0.0
+  },
+  {
+   "phase_id": "P2",
+   "name": "阶段二 架构与骨架",
+   "tasks": [
+    "T-003",
+    "T-004",
+    "T-005"
+   ],
+   "total": 3,
+   "done": 0,
+   "percent": 0.0
+  },
+  {
+   "phase_id": "P3",
+   "name": "阶段三 核心编码",
+   "tasks": [
+    "T-006",
+    "T-007",
+    "T-008",
+    "T-009",
+    "T-010",
+    "T-011",
+    "T-012"
+   ],
+   "total": 7,
+   "done": 0,
+   "percent": 0.0
+  },
+  {
+   "phase_id": "P4",
+   "name": "阶段四 测试验收",
+   "tasks": [
+    "T-013",
+    "T-014",
+    "T-015"
+   ],
+   "total": 3,
+   "done": 0,
+   "percent": 0.0
+  },
+  {
+   "phase_id": "P5",
+   "name": "阶段五 交付归档",
+   "tasks": [
+    "T-016",
+    "T-017",
+    "T-018"
+   ],
+   "total": 3,
+   "done": 0,
+   "percent": 0.0
+  }
+ ],
+ "progress": {
+  "total": 18,
+  "done": 0,
+  "cancelled": 0,
+  "percent": 0.0,
+  "by_status": {
+   "pending": 18,
+   "ready": 0,
+   "claimed": 0,
+   "running": 0,
+   "review": 0,
+   "done": 0,
+   "failed": 0,
+   "cancelled": 0
+  },
+  "one_shot": 0
+ },
+ "version": 1,
+ "state": {
+  "round": 0,
+  "running_now": [],
+  "converged": false,
+  "pool": {},
+  "is_running": false
+ },
+ "available": {
+  "B_agents": true,
+  "C_change": true
+ },
+ "_comment": "离线兜底数据：由 backend/demo_graph.py + view.py 导出，字段与 GET /api/graph 完全一致"
+}

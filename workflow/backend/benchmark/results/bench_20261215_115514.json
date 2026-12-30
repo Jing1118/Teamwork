@@ -1,0 +1,343 @@
+{
+  "runs": 5,
+  "model_used": true,
+  "model": "glm-4-flash",
+  "strategies": {
+    "bulk": {
+      "per_case_close_rate": {
+        "D-01": 100.0,
+        "D-02": 80.0,
+        "D-03": 100.0,
+        "D-04": 100.0,
+        "D-05": 0.0,
+        "D-06": 100.0
+      },
+      "avg_close_rate": 80.0,
+      "avg_rework_rounds": 1,
+      "avg_regressions": 0.0,
+      "pass@1": 80.0,
+      "pass@k": 0.0,
+      "pass^k": 0.0,
+      "run_variance_pp": 44.4,
+      "avg_duration_s": 14.84
+    },
+    "ledger": {
+      "per_case_close_rate": {
+        "D-01": 100.0,
+        "D-02": 80.0,
+        "D-03": 100.0,
+        "D-04": 100.0,
+        "D-05": 100.0,
+        "D-06": 100.0
+      },
+      "avg_close_rate": 96.7,
+      "avg_rework_rounds": 1.6,
+      "avg_regressions": 0.2,
+      "pass@1": 96.7,
+      "pass@k": 100.0,
+      "pass^k": 0.0,
+      "run_variance_pp": 44.4,
+      "avg_duration_s": 54.62
+    }
+  },
+  "_raw": {
+    "run_records": {
+      "bulk": [
+        {
+          "D-01": {
+            "closed": true,
+            "regression": false
+          },
+          "D-02": {
+            "closed": false,
+            "regression": false
+          },
+          "D-03": {
+            "closed": true,
+            "regression": false
+          },
+          "D-04": {
+            "closed": true,
+            "regression": false
+          },
+          "D-05": {
+            "closed": false,
+            "regression": false
+          },
+          "D-06": {
+            "closed": true,
+            "regression": false
+          }
+        },
+        {
+          "D-01": {
+            "closed": true,
+            "regression": false
+          },
+          "D-02": {
+            "closed": true,
+            "regression": false
+          },
+          "D-03": {
+            "closed": true,
+            "regression": false
+          },
+          "D-04": {
+            "closed": true,
+            "regression": false
+          },
+          "D-05": {
+            "closed": false,
+            "regression": false
+          },
+          "D-06": {
+            "closed": true,
+            "regression": false
+          }
+        },
+        {
+          "D-01": {
+            "closed": true,
+            "regression": false
+          },
+          "D-02": {
+            "closed": true,
+            "regression": false
+          },
+          "D-03": {
+            "closed": true,
+            "regression": false
+          },
+          "D-04": {
+            "closed": true,
+            "regression": false
+          },
+          "D-05": {
+            "closed": false,
+            "regression": false
+          },
+          "D-06": {
+            "closed": true,
+            "regression": false
+          }
+        },
+        {
+          "D-01": {
+            "closed": true,
+            "regression": false
+          },
+          "D-02": {
+            "closed": true,
+            "regression": false
+          },
+          "D-03": {
+            "closed": true,
+            "regression": false
+          },
+          "D-04": {
+            "closed": true,
+            "regression": false
+          },
+          "D-05": {
+            "closed": false,
+            "regression": false
+          },
+          "D-06": {
+            "closed": true,
+            "regression": false
+          }
+        },
+        {
+          "D-01": {
+            "closed": true,
+            "regression": false
+          },
+          "D-02": {
+            "closed": true,
+            "regression": false
+          },
+          "D-03": {
+            "closed": true,
+            "regression": false
+          },
+          "D-04": {
+            "closed": true,
+            "regression": false
+          },
+          "D-05": {
+            "closed": false,
+            "regression": false
+          },
+          "D-06": {
+            "closed": true,
+            "regression": false
+          }
+        }
+      ],
+      "ledger": [
+        {
+          "D-01": {
+            "closed": true,
+            "regression": false
+          },
+          "D-02": {
+            "closed": true,
+            "regression": false
+          },
+          "D-03": {
+            "closed": true,
+            "regression": false
+          },
+          "D-04": {
+            "closed": true,
+            "regression": false
+          },
+          "D-05": {
+            "closed": true,
+            "regression": false
+          },
+          "D-06": {
+            "closed": true,
+            "regression": false
+          }
+        },
+        {
+          "D-01": {
+            "closed": true,
+            "regression": false
+          },
+          "D-02": {
+            "closed": true,
+            "regression": false
+          },
+          "D-03": {
+            "closed": true,
+            "regression": false
+          },
+          "D-04": {
+            "closed": true,
+            "regression": false
+          },
+          "D-05": {
+            "closed": true,
+            "regression": false
+          },
+          "D-06": {
+            "closed": true,
+            "regression": false
+          }
+        },
+        {
+          "D-01": {
+            "closed": true,
+            "regression": true
+          },
+          "D-02": {
+            "closed": true,
+            "regression": false
+          },
+          "D-03": {
+            "closed": true,
+            "regression": false
+          },
+          "D-04": {
+            "closed": true,
+            "regression": false
+          },
+          "D-05": {
+            "closed": true,
+            "regression": false
+          },
+          "D-06": {
+            "closed": true,
+            "regression": false
+          }
+        },
+        {
+          "D-01": {
+            "closed": true,
+            "regression": false
+          },
+          "D-02": {
+            "closed": true,
+            "regression": false
+          },
+          "D-03": {
+            "closed": true,
+            "regression": false
+          },
+          "D-04": {
+            "closed": true,
+            "regression": false
+          },
+          "D-05": {
+            "closed": true,
+            "regression": false
+          },
+          "D-06": {
+            "closed": true,
+            "regression": false
+          }
+        },
+        {
+          "D-01": {
+            "closed": true,
+            "regression": false
+          },
+          "D-02": {
+            "closed": false,
+            "regression": false
+          },
+          "D-03": {
+            "closed": true,
+            "regression": false
+          },
+          "D-04": {
+            "closed": true,
+            "regression": false
+          },
+          "D-05": {
+            "closed": true,
+            "regression": false
+          },
+          "D-06": {
+            "closed": true,
+            "regression": false
+          }
+        }
+      ]
+    },
+    "rounds": {
+      "bulk": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ledger": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    "durations": {
+      "bulk": [
+        11.883530616760254,
+        8.887643098831177,
+        23.276899814605713,
+        16.466752290725708,
+        13.70476508140564
+      ],
+      "ledger": [
+        26.66812801361084,
+        34.2832465171814,
+        74.7875463962555,
+        59.914199113845825,
+        77.4402346611023
+      ]
+    }
+  }
+}

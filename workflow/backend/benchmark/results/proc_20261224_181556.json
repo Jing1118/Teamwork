@@ -1,0 +1,193 @@
+{
+ "ok": true,
+ "id": "proc_20261224_181556",
+ "ts": "2026-12-24 18:15:56",
+ "elapsed_ms": 7903,
+ "project": "社团活动报名与签到管理平台",
+ "rounds": null,
+ "total_score": 91.5,
+ "max_score": 100,
+ "grade": "A",
+ "checks": [
+  {
+   "id": "C1",
+   "name": "流程覆盖",
+   "weight": 12,
+   "ratio": 1.0,
+   "score": 12.0,
+   "passed": true,
+   "detail": "已执行类型：architect、coding、review、test、doc；缺：无",
+   "evidence": [
+    "architect",
+    "coding",
+    "review",
+    "test",
+    "doc"
+   ]
+  },
+  {
+   "id": "C2",
+   "name": "交付物完整",
+   "weight": 12,
+   "ratio": 1.0,
+   "score": 12.0,
+   "passed": true,
+   "detail": "齐全 6/6；缺：无",
+   "evidence": [
+    "需求文档：srs/SRS.md",
+    "设计规格：final_project/design_spec.json",
+    "源码：final_project/app/db.py",
+    "测试：final_project/tests/test_integration.py",
+    "README：final_project/README.md",
+    "交付说明：delivery/交付说明.md"
+   ]
+  },
+  {
+   "id": "C3",
+   "name": "测试真实通过",
+   "weight": 20,
+   "ratio": 1.0,
+   "score": 20.0,
+   "passed": true,
+   "detail": "真跑 unittest：通过 13 / 共 13，失败 0",
+   "evidence": [
+    "C:\\Users\\joice\\Desktop\\第五组-交付包-v13\\第五组-交付包-v13\\workflow\\backend\\artifacts\\reports\\processbench\\tests-all.log"
+   ]
+  },
+  {
+   "id": "C4",
+   "name": "收敛无中断",
+   "weight": 12,
+   "ratio": 0.3,
+   "score": 3.6,
+   "passed": false,
+   "detail": "stop_reason=deadlock；cancelled 0 / failed 0；重试 30 次",
+   "evidence": []
+  },
+  {
+   "id": "C5",
+   "name": "人工门闭环",
+   "weight": 10,
+   "ratio": 1.0,
+   "score": 10.0,
+   "passed": true,
+   "detail": "人工门 5 个，已审批 5 个",
+   "evidence": [
+    "T-001",
+    "T-003",
+    "T-013",
+    "T-015",
+    "T-016"
+   ]
+  },
+  {
+   "id": "C6",
+   "name": "可观测性",
+   "weight": 14,
+   "ratio": 0.989,
+   "score": 13.9,
+   "passed": true,
+   "detail": "审计记录 21 条，覆盖节点 100%；9 要素字段完整度 98%",
+   "evidence": [
+    "T-021",
+    "T-015",
+    "T-020",
+    "T-014",
+    "T-016",
+    "T-013",
+    "T-012",
+    "T-011",
+    "T-019",
+    "T-010",
+    "T-009",
+    "T-018"
+   ]
+  },
+  {
+   "id": "C7",
+   "name": "缺项闭环",
+   "weight": 8,
+   "ratio": 1.0,
+   "score": 8.0,
+   "passed": true,
+   "detail": "缺项 4 条，其中待补齐 0 条",
+   "evidence": []
+  },
+  {
+   "id": "C8",
+   "name": "应用可运行",
+   "weight": 8,
+   "ratio": 1.0,
+   "score": 8.0,
+   "passed": true,
+   "detail": "集成测试通过（真起服务 + HTTP 冒烟），入口文件齐全",
+   "evidence": [
+    "test_http_flow"
+   ]
+  },
+  {
+   "id": "C9",
+   "name": "文档与可复现",
+   "weight": 4,
+   "ratio": 1.0,
+   "score": 4.0,
+   "passed": true,
+   "detail": "具备 5/5：README、Makefile、requirements、manifest、交付清单",
+   "evidence": []
+  }
+ ],
+ "summary": {
+  "tasks": 21,
+  "project": "",
+  "graph_source": "archive:RUN-20261224-180102",
+  "tests": {
+   "total": 13,
+   "passed": 13,
+   "failed": 0,
+   "ok": true
+  },
+  "total_score": 91.5,
+  "grade": "A",
+  "tokens_total": 79759,
+  "cost_cny": 0.0,
+  "agent_duration_ms": 601745,
+  "gates": {
+   "total": 5,
+   "approved": 5
+  },
+  "cancelled": 0,
+  "failed": 0,
+  "retries": 30,
+  "stop_reason": "deadlock",
+  "judge_total": 72.0
+ },
+ "judge": {
+  "ok": true,
+  "total": 72.0,
+  "scores": {
+   "需求覆盖": 16,
+   "设计合理性": 15,
+   "代码质量与安全": 13,
+   "测试充分性": 16,
+   "交付可维护性": 12
+  },
+  "comment": "需求覆盖较好，但测试收敛出现问题，代码质量和交付可维护性尚可。",
+  "blocking": [],
+  "model": "glm-4-flash",
+  "tokens": {
+   "prompt": 1485,
+   "completion": 64,
+   "total": 1549
+  },
+  "cost": {
+   "cny": 0.0,
+   "pricing": "reference",
+   "note": "按参考单价估算，实际以账单为准"
+  },
+  "elapsed_ms": 5080,
+  "attempts": 1,
+  "raw": "```json\n{\"scores\":{\"需求覆盖\":16,\"设计合理性\":15,\"代码质量与安全\":13,\"测试充分性\":16,\"交付可维护性\":12},\"total\":72,\"comment\":\"需求覆盖较好，但测试收敛出现问题，代码质量和交付可维护性尚可。\"}\n```",
+  "note": "裁判分为主观复核，确定性底账见 checks；两者并排展示、互不替代"
+ },
+ "markdown": "# 流水线基准评测报告 · 社团活动报名与签到管理平台\n\n- 报告 ID：`proc_20261224_181556`\n- 时间：2026-12-24 18:15:56　耗时：7903ms\n- 总分：**91.5 / 100**（等级 A）\n- 任务图来源：archive:RUN-20261224-180102\n- 口径：9 个固定维度 + 确定性证据（子进程真跑测试 / 真读产物 / 真查审计台账）加权\n\n## 维度得分\n\n| 维度 | 权重 | 得分 | 结论 | 证据 |\n| --- | --- | --- | --- | --- |\n| C1 流程覆盖 | 12 | 12.0 | 通过 | 已执行类型：architect、coding、review、test、doc；缺：无 |\n| C2 交付物完整 | 12 | 12.0 | 通过 | 齐全 6/6；缺：无 |\n| C3 测试真实通过 | 20 | 20.0 | 通过 | 真跑 unittest：通过 13 / 共 13，失败 0 |\n| C4 收敛无中断 | 12 | 3.6 | 未满分 | stop_reason=deadlock；cancelled 0 / failed 0；重试 30 次 |\n| C5 人工门闭环 | 10 | 10.0 | 通过 | 人工门 5 个，已审批 5 个 |\n| C6 可观测性 | 14 | 13.9 | 通过 | 审计记录 21 条，覆盖节点 100%；9 要素字段完整度 98% |\n| C7 缺项闭环 | 8 | 8.0 | 通过 | 缺项 4 条，其中待补齐 0 条 |\n| C8 应用可运行 | 8 | 8.0 | 通过 | 集成测试通过（真起服务 + HTTP 冒烟），入口文件齐全 |\n| C9 文档与可复现 | 4 | 4.0 | 通过 | 具备 5/5：README、Makefile、requirements、manifest、交付清单 |\n\n## 过程指标\n\n- 任务：21 个；cancelled 0 / failed 0；重试 30 次；stop_reason=deadlock\n- 测试：通过 13 / 共 13，失败 0\n- 人工门：5 个，已审批 5 个\n- 模型消耗：token 79759，估算成本 ¥0.0，节点耗时合计 601745ms\n\n## 第三方裁判模型评分（可选）\n\n- 总分：**72.0 / 100**，评语：需求覆盖较好，但测试收敛出现问题，代码质量和交付可维护性尚可。\n  - 需求覆盖：16\n  - 设计合理性：15\n  - 代码质量与安全：13\n  - 测试充分性：16\n  - 交付可维护性：12"
+}

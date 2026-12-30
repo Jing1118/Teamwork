@@ -1,0 +1,17 @@
+{
+  "_说明": "本文件是模板。复制为 llm_config.json 后再填写；llm_config.json 才会被程序读取。",
+
+  "llm_mode": "mock",
+  "_llm_mode": "mock = 离线占位，不联网不花钱；openai = 调用真实大模型（需填 openai_api_key）",
+
+  "openai_api_key": "",
+  "_openai_api_key": "在这里填你的大模型 API 密钥，只填这一串字符，不要加引号以外的多余内容",
+
+  "llm_base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "_llm_base_url": "接口地址：千问用上面这个；DeepSeek 用 https://api.deepseek.com；豆包用 https://ark.cn-beijing.volces.com/api/v3；Kimi 用 https://api.moonshot.cn/v1",
+
+  "llm_model": "qwen-plus",
+  "_llm_model": "模型名：千问 qwen-plus；DeepSeek 用 deepseek-chat（或 deepseek-flash）；豆包填你的推理接入点 ID；Kimi 用 moonshot-v1-8k",
+
+  "timeout": 60
+}

@@ -1,0 +1,7 @@
+{
+  "llm_mode": "openai",
+  "openai_api_key": "",
+  "llm_base_url": "https://open.bigmodel.cn/api/paas/v4",
+  "llm_model": "glm-4-flash",
+  "timeout": 180
+}

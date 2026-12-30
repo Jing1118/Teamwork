@@ -1,0 +1,155 @@
+{
+  "runs": 3,
+  "model_used": false,
+  "model": "offline",
+  "strategies": {
+    "bulk": {
+      "per_case_close_rate": {
+        "D-01": 100.0,
+        "D-02": 100.0,
+        "D-03": 100.0,
+        "D-04": 100.0,
+        "D-05": 100.0,
+        "D-06": 100.0
+      },
+      "avg_close_rate": 100.0,
+      "avg_rework_rounds": 1,
+      "avg_regressions": 0,
+      "pass@1": 100.0,
+      "pass@k": 100.0,
+      "pass^k": 100.0,
+      "variance_pp": 0,
+      "avg_duration_s": 0.0
+    },
+    "ledger": {
+      "per_case_close_rate": {
+        "D-01": 100.0,
+        "D-02": 100.0,
+        "D-03": 100.0,
+        "D-04": 100.0,
+        "D-05": 100.0,
+        "D-06": 100.0
+      },
+      "avg_close_rate": 100.0,
+      "avg_rework_rounds": 1,
+      "avg_regressions": 0,
+      "pass@1": 100.0,
+      "pass@k": 100.0,
+      "pass^k": 100.0,
+      "variance_pp": 0,
+      "avg_duration_s": 0.0
+    }
+  },
+  "_raw": {
+    "per_case": {
+      "D-01": {
+        "bulk": [
+          true,
+          true,
+          true
+        ],
+        "ledger": [
+          true,
+          true,
+          true
+        ]
+      },
+      "D-02": {
+        "bulk": [
+          true,
+          true,
+          true
+        ],
+        "ledger": [
+          true,
+          true,
+          true
+        ]
+      },
+      "D-03": {
+        "bulk": [
+          true,
+          true,
+          true
+        ],
+        "ledger": [
+          true,
+          true,
+          true
+        ]
+      },
+      "D-04": {
+        "bulk": [
+          true,
+          true,
+          true
+        ],
+        "ledger": [
+          true,
+          true,
+          true
+        ]
+      },
+      "D-05": {
+        "bulk": [
+          true,
+          true,
+          true
+        ],
+        "ledger": [
+          true,
+          true,
+          true
+        ]
+      },
+      "D-06": {
+        "bulk": [
+          true,
+          true,
+          true
+        ],
+        "ledger": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "rounds": {
+      "bulk": [
+        1,
+        1,
+        1
+      ],
+      "ledger": [
+        1,
+        1,
+        1
+      ]
+    },
+    "regressions": {
+      "bulk": [
+        0,
+        0,
+        0
+      ],
+      "ledger": [
+        0,
+        0,
+        0
+      ]
+    },
+    "durations": {
+      "bulk": [
+        4.2438507080078125e-05,
+        1.4066696166992188e-05,
+        1.3113021850585938e-05
+      ],
+      "ledger": [
+        1.6450881958007812e-05,
+        1.3113021850585938e-05,
+        1.2636184692382812e-05
+      ]
+    }
+  }
+}

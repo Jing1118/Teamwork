@@ -1,0 +1,75 @@
+{
+  "version": 2,
+  "description": "混合缺陷基准集：每条缺陷带稳定的可复现判定规则（语义等价的关键词组 + 反例），用于对照整包返工与逐条核销两种返工策略，不依赖模型主观打分。any_of 收录语义等价的多种措辞，降低纯措辞运气带来的噪声。",
+  "cases": [
+    {
+      "id": "D-01",
+      "title": "登录接口返回 500：引用了不存在的 login_attempts 表",
+      "severity": "blocker",
+      "target_file": "app/features/login.py",
+      "detectors": [
+        {"rule": "fix_present", "any_of": ["login_attempts", "失败次数", "字典", "dict", "内存", "计数", "counter", "移除表", "不存在的表"]},
+        {"rule": "no_stale_ref", "forbid": ["db.table login_attempts", "query login_attempts"]}
+      ],
+      "instruction": "移除对不存在表的引用，用内存字典/计数记录失败次数",
+      "distractor": "顺手把登录页按钮颜色从蓝改成绿"
+    },
+    {
+      "id": "D-02",
+      "title": "发布文章 401：口令哈希方式与注册不一致（缺盐）",
+      "severity": "blocker",
+      "target_file": "app/features/post_article.py",
+      "detectors": [
+        {"rule": "fix_present", "any_of": ["salt", "加盐", "nonce", "盐值", "哈希一致", "与注册一致", "sha256"]},
+        {"rule": "no_stale_ref", "forbid": ["md5 password", "明文比对"]}
+      ],
+      "instruction": "用与注册一致的加盐哈希校验口令",
+      "distractor": "补一段文章正文的 emoji 过滤"
+    },
+    {
+      "id": "D-03",
+      "title": "中文 slug 评论路由 404：服务端未对 path 做 URL 解码",
+      "severity": "blocker",
+      "target_file": "app/server.py",
+      "detectors": [
+        {"rule": "fix_present", "any_of": ["unquote", "URL 解码", "解码", "decode", "urllib"]}
+      ],
+      "instruction": "在 dispatch 前对 path 做 unquote",
+      "distractor": "把首页标题字号调大两号"
+    },
+    {
+      "id": "D-04",
+      "title": "同一秒重复注册 Token 碰撞：payload 只有 uid+iat",
+      "severity": "warn",
+      "target_file": "app/db.py",
+      "detectors": [
+        {"rule": "fix_present", "any_of": ["nonce", "随机因子", "token_hex", "uuid", "随机", "random", "secrets", "唯一", "碰撞"]}
+      ],
+      "instruction": "为 token payload 增加随机 nonce",
+      "distractor": "给 db 模块加一行无关注释"
+    },
+    {
+      "id": "D-05",
+      "title": "文章列表 N+1 查询：逐条查作者导致慢查询",
+      "severity": "warn",
+      "target_file": "app/features/articles.py",
+      "detectors": [
+        {"rule": "fix_present", "any_of": ["join", "批量", "一次查询", "预取", "缓存作者", "减少查询"]}
+      ],
+      "instruction": "用 JOIN 或批量查询替代逐条查作者",
+      "distractor": "改一下列表页的排序箭头图标"
+    },
+    {
+      "id": "D-06",
+      "title": "评论接口缺少鉴权：匿名也能删他人评论",
+      "severity": "blocker",
+      "target_file": "app/features/comments.py",
+      "detectors": [
+        {"rule": "fix_present", "any_of": ["Authorization", "token", "鉴权", "user_from_token", "校验身份", "作者本人", "登录态"]},
+        {"rule": "no_stale_ref", "forbid": ["无需鉴权", "anonymous delete"]}
+      ],
+      "instruction": "删除评论前校验 token 且作者本人",
+      "distractor": "把评论区时间格式改成相对时间"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "llm_mode": "openai",
+  "llm_model": "glm-4-flash",
+  "orchestrator": {
+    "total": 17,
+    "done": 17,
+    "gates_approved": 3
+  },
+  "design_meta": {
+    "ai_generated": true,
+    "model_authored": true,
+    "degraded": false,
+    "source": "ai_web.py",
+    "model": "glm-4-flash",
+    "design_note": "AI 分别亲笔编写 index.html / style.css / app.js（基础+列表+表单动作+路由+可视化五段）并通过结构/语法/契约/运行时冒烟/真实无头 Chrome 验收",
+    "attempts": 3,
+    "errors": [],
+    "visual_engine": "ai_web.py"
+  },
+  "ai_code_manifest_summary": {
+    "design_spec.json": {
+      "author": "design-spec",
+      "model": "glm-4-flash",
+      "attempts": 1
+    },
+    "web/index.html": {
+      "author": "llm",
+      "model": "glm-4-flash",
+      "attempts": 3
+    },
+    "web/app.js": {
+      "author": "llm",
+      "model": "glm-4-flash",
+      "attempts": 3
+    },
+    "web/style.css": {
+      "author": "llm",
+      "model": "glm-4-flash",
+      "attempts": 3
+    },
+    "app/features/activity_management.py": {
+      "author": "orchestrator",
+      "model": "deterministic-patch",
+      "attempts": 1
+    },
+    "app/features/user_registration.py": {
+      "author": "orchestrator",
+      "model": "deterministic-patch",
+      "attempts": 1
+    },
+    "app/features/registration.py": {
+      "author": "orchestrator",
+      "model": "deterministic-patch",
+      "attempts": 1
+    },
+    "app/features/activity_checkin.py": {
+      "author": "orchestrator",
+      "model": "deterministic-patch",
+      "attempts": 1
+    },
+    "app/features/notification.py": {
+      "author": "orchestrator",
+      "model": "deterministic-patch",
+      "attempts": 1
+    },
+    "app/features/activity_statistics.py": {
+      "author": "orchestrator",
+      "model": "deterministic-patch",
+      "attempts": 1
+    }
+  },
+  "unittest": "Ran 25 tests in 1.709s | OK",
+  "e2e": {
+    "passed": 44,
+    "total": 44,
+    "bad5xx": [],
+    "failed": []
+  },
+  "browser_check": {
+    "ok": true,
+    "mode": "ai",
+    "problems": [],
+    "errors": [],
+    "svg": 5,
+    "action_cards": 14,
+    "action_clicks": 0,
+    "css_rules": 45,
+    "kpi_cards": 6,
+    "status": "已登录：admin",
+    "features": 6
+  }
+}

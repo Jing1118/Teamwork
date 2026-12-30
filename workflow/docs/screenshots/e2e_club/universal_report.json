@@ -1,0 +1,163 @@
+{
+  "projects": [
+    {
+      "title": "图书借阅与馆藏管理系统",
+      "shot": "15_univ_library_app.png",
+      "srs_len": 4449,
+      "meeting_consensus": {
+        "reached": true,
+        "method": "unanimous",
+        "unanimous": true,
+        "rounds": 5,
+        "agenda_items": 4,
+        "disagreements_total": 11,
+        "disagreements_resolved": 11,
+        "disagreements_adjudicated": 0,
+        "undecided": [],
+        "ruling": "",
+        "statement": "全体评审角色对全部需求无阻塞异议，形成共识",
+        "note": "全部分歧清零，评审组一致通过"
+      },
+      "spec_workflow_docs": [
+        "prd.md",
+        "proposal.md",
+        "spec.md",
+        "tasks.md",
+        "test.md"
+      ],
+      "nodes_total": 16,
+      "nodes_done": 16,
+      "gates_approved": 3,
+      "node_types": [
+        "architect",
+        "coding",
+        "doc",
+        "review",
+        "test"
+      ],
+      "orchestrator_ops": {
+        "plan_validate": "OK",
+        "audit": "OK",
+        "findings": "OK",
+        "gaps": "OK",
+        "gaps_fill": "OK",
+        "diagnose": "OK",
+        "processbench": "OK",
+        "alignment": "OK",
+        "test_standard": "OK",
+        "history": "OK",
+        "fault_inject_router": "OK (route=routed)"
+      },
+      "unittest": " | OK",
+      "features_count": 4,
+      "feature_keys": [
+        "user",
+        "book",
+        "book_3",
+        "dashboard"
+      ],
+      "crud_verified": "4/4",
+      "browser_check": {
+        "ok": true,
+        "features": 4,
+        "kpi_cards": 4,
+        "svg": 3,
+        "action_cards": 6,
+        "problems": []
+      }
+    },
+    {
+      "title": "高校实验室设备报修与巡检系统",
+      "shot": "16_univ_equipment_app.png",
+      "srs_len": 5192,
+      "meeting_consensus": {
+        "reached": true,
+        "method": "unanimous",
+        "unanimous": true,
+        "rounds": 6,
+        "agenda_items": 4,
+        "disagreements_total": 17,
+        "disagreements_resolved": 17,
+        "disagreements_adjudicated": 0,
+        "undecided": [],
+        "ruling": "",
+        "statement": "全体评审角色对全部需求无阻塞异议，形成共识",
+        "note": "全部分歧清零，评审组一致通过"
+      },
+      "nodes_total": 15,
+      "nodes_done": 15,
+      "gates_approved": 3,
+      "node_types": [
+        "architect",
+        "coding",
+        "doc",
+        "review",
+        "test"
+      ],
+      "unittest": " | OK",
+      "features_count": 4,
+      "feature_keys": [
+        "feature_1",
+        "task",
+        "feature_3",
+        "feature_4"
+      ],
+      "crud_verified": "4/4",
+      "browser_check": {
+        "ok": true,
+        "features": 4,
+        "kpi_cards": 4,
+        "svg": 3,
+        "action_cards": 4,
+        "problems": []
+      }
+    },
+    {
+      "title": "企业会议室预约与日程审批系统",
+      "shot": "17_univ_meeting_app.png",
+      "srs_len": 4154,
+      "meeting_consensus": {
+        "reached": true,
+        "method": "unanimous",
+        "unanimous": true,
+        "rounds": 5,
+        "agenda_items": 4,
+        "disagreements_total": 9,
+        "disagreements_resolved": 9,
+        "disagreements_adjudicated": 0,
+        "undecided": [],
+        "ruling": "",
+        "statement": "全体评审角色对全部需求无阻塞异议，形成共识",
+        "note": "全部分歧清零，评审组一致通过"
+      },
+      "nodes_total": 16,
+      "nodes_done": 16,
+      "gates_approved": 3,
+      "node_types": [
+        "architect",
+        "coding",
+        "doc",
+        "review",
+        "test"
+      ],
+      "unittest": " | OK",
+      "features_count": 4,
+      "feature_keys": [
+        "user",
+        "feature_2",
+        "schedule",
+        "notice"
+      ],
+      "crud_verified": "4/4",
+      "browser_check": {
+        "ok": true,
+        "features": 4,
+        "kpi_cards": 4,
+        "svg": 3,
+        "action_cards": 5,
+        "problems": []
+      }
+    }
+  ],
+  "club_platform_restored_unittest": " | OK"
+}

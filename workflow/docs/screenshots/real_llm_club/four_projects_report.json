@@ -1,0 +1,124 @@
+{
+  "out_dir": "c:\\Users\\joice\\Desktop\\第五组-交付包-v13\\第五组-交付包-v13\\四项目源码交付包",
+  "bundle_zip": "c:\\Users\\joice\\Desktop\\第五组-交付包-v13\\第五组-交付包-v13\\四项目源码交付包\\四项目完整源码合集.zip",
+  "bundle_files": 238,
+  "bundle_bytes": 438298,
+  "default_admin_for_auth_projects": {
+    "username": "admin",
+    "password": "Admin1234"
+  },
+  "projects": [
+    {
+      "slug": "01-社团活动报名与签到管理平台",
+      "title": "社团活动报名与签到管理平台",
+      "theme": "皇家蓝 (#1d4ed8)",
+      "port": 8081,
+      "has_auth": true,
+      "nodes": "17/17（3 人工门）",
+      "unittest": "Ran 25 tests | OK",
+      "e2e_club": {
+        "passed": 44,
+        "total": 44,
+        "bad5xx": []
+      },
+      "browser_crud": {
+        "login_ok": true,
+        "register_ok": true,
+        "direct_overview_ok": false,
+        "create_ok": true,
+        "update_ok": true,
+        "delete_ok": true
+      },
+      "frontend_model": "deterministic-baseline",
+      "model_authored": false,
+      "degraded": true,
+      "attempts": 0,
+      "chrome_ok": true,
+      "chrome_mode": "ai",
+      "files": 62,
+      "zip_name": "01-社团活动报名与签到管理平台.zip",
+      "zip_bytes": 123286
+    },
+    {
+      "slug": "02-图书借阅与馆藏管理系统",
+      "title": "图书借阅与馆藏管理系统",
+      "theme": "翡翠青 (#0f766e)",
+      "port": 8082,
+      "has_auth": true,
+      "nodes": "16/16（3 人工门）",
+      "unittest": "Ran 21 tests | OK",
+      "e2e_club": null,
+      "browser_crud": {
+        "login_ok": true,
+        "register_ok": true,
+        "direct_overview_ok": false,
+        "create_ok": true,
+        "update_ok": true,
+        "delete_ok": true
+      },
+      "frontend_model": "deterministic-baseline",
+      "model_authored": false,
+      "degraded": true,
+      "attempts": 0,
+      "chrome_ok": true,
+      "chrome_mode": "ai",
+      "files": 58,
+      "zip_name": "02-图书借阅与馆藏管理系统.zip",
+      "zip_bytes": 103232
+    },
+    {
+      "slug": "03-高校实验室设备报修与巡检系统",
+      "title": "高校实验室设备报修与巡检系统",
+      "theme": "深靛蓝 (#4338ca)",
+      "port": 8083,
+      "has_auth": false,
+      "nodes": "16/16（3 人工门）",
+      "unittest": "Ran 21 tests | OK",
+      "e2e_club": null,
+      "browser_crud": {
+        "login_ok": false,
+        "register_ok": false,
+        "direct_overview_ok": true,
+        "create_ok": true,
+        "update_ok": true,
+        "delete_ok": true
+      },
+      "frontend_model": "deterministic-baseline",
+      "model_authored": false,
+      "degraded": true,
+      "attempts": 0,
+      "chrome_ok": true,
+      "chrome_mode": "ai",
+      "files": 58,
+      "zip_name": "03-高校实验室设备报修与巡检系统.zip",
+      "zip_bytes": 103892
+    },
+    {
+      "slug": "04-企业会议室预约与日程审批系统",
+      "title": "企业会议室预约与日程审批系统",
+      "theme": "紫罗兰 (#6d28d9)",
+      "port": 8084,
+      "has_auth": true,
+      "nodes": "16/16（3 人工门）",
+      "unittest": "Ran 21 tests | OK",
+      "e2e_club": null,
+      "browser_crud": {
+        "login_ok": true,
+        "register_ok": true,
+        "direct_overview_ok": false,
+        "create_ok": true,
+        "update_ok": true,
+        "delete_ok": true
+      },
+      "frontend_model": "deterministic-baseline",
+      "model_authored": false,
+      "degraded": true,
+      "attempts": 0,
+      "chrome_ok": true,
+      "chrome_mode": "ai",
+      "files": 58,
+      "zip_name": "04-企业会议室预约与日程审批系统.zip",
+      "zip_bytes": 104518
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 运行产物（每次调度生成，不提交）
+workflow/backend/artifacts/
+workflow/backend/trace/events.jsonl
+workflow/backend/fault.json
+
+# 前端依赖与构建产物
+workflow/frontend/node_modules/
+workflow/frontend/dist/
+workflow/frontend/dist-preview/
+
+# 本地配置/密钥
+workflow/backend/llm_config.local.json
+.env
+
+# 系统
+.DS_Store
+Thumbs.db
+workflow/backend/_backup_final_project_before_realworld/
+workflow/backend/.tmp_pack_root.txt

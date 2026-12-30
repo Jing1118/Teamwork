@@ -1,0 +1,38 @@
+# 角色 A 后端调度引擎 —— 依赖说明
+# 核心模块（graph / state / engine / main / view / ai_edit / requirement /
+# plan_review / meeting）只用 Python 标准库，无需 pip install 即可运行，
+# 要求 Python >= 3.9。
+#
+# ---------------------------------------------------------------------
+# 需求设计 / 方案验证的「共识性决策评审会」（meeting.py）
+# ---------------------------------------------------------------------
+# 推荐安装 AutoGen 0.2 真框架（GroupChat / GroupChatManager 官方实现）：
+#   pip install "pyautogen==0.2.35"        # 或 autogen-agentchat==0.2.40
+#
+# 该依赖是【可选】的：未安装时 meeting.py 自动回退到内置等价群聊循环，
+# 产物结构完全一致，main.py 照常启动、演示不中断。
+#
+# 注意：会议全程离线，所有 Agent/Manager 均为 llm_config=False，
+# 发言内容挂 llm.py 的 MockLLM 规则引擎，不发起任何真实 LLM 调用。
+# 若未来要接真实模型，把 meeting.MeetingConfig.llm_mode 改为 "openai" 即可。
+#
+# ---------------------------------------------------------------------
+# 以下亦为可选：仅当接入真实大模型（llm.py 里 OpenAI_LLM 分支）时才需要。
+# 注意：请安装 1.x 稳定版（不要装 3.x，3.x 依赖链与本项目不兼容）：
+#   pip install "openai>=1.50,<2"
+# 配置方式二选一（见根目录《LLM接入说明.md》）：
+#   1) 编辑 backend/llm_config.json，把 llm_mode 改成 "openai" 并填 openai_api_key；
+#   2) 或设置环境变量 LLM_MODE=openai、OPENAI_API_KEY=你的密钥（可另配
+#      LLM_BASE_URL / LLM_MODEL / LLM_TIMEOUT）。
+# 未安装 openai 库、未填密钥或调用失败时，程序自动回退 Mock，照常启动演示。
+# ---------------------------------------------------------------------
+# v11 新增执行层（design_spec / codegen / test_runner / router / gate）
+# 全部使用 Python 标准库；unittest 也是标准库，无需 pytest。
+# 可选：pyautogen==0.2.35（会议真框架）、openai>=1.50,<2（真实模型）。
+# ---------------------------------------------------------------------
+
+# ---------------------------------------------------------------------
+# v12 通用 AI 路径：generic_spec.py / generic_codegen.py
+# 仍需 openai 库（仅真实模型时）；unittest 为标准库。
+# 代码生成建议 llm_model=deepseek-chat（非推理模型）。
+# ---------------------------------------------------------------------

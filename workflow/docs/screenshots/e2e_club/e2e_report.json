@@ -1,0 +1,51 @@
+{
+  "orchestrator": {
+    "stop_reason": null,
+    "rounds": null,
+    "total": 17,
+    "done": 17,
+    "percent": 100.0,
+    "gates_approved": 3,
+    "modules": 0,
+    "tests": 0
+  },
+  "unittest": {
+    "ok": true,
+    "summary": "Ran 25 tests in 2.480s | OK"
+  },
+  "e2e": {
+    "passed": 44,
+    "total": 44,
+    "bad5xx": [],
+    "failed": []
+  },
+  "browser_check": {
+    "ok": true,
+    "mode": "ai",
+    "problems": [],
+    "errors": [],
+    "svg": 3,
+    "action_cards": 14,
+    "action_clicks": 5,
+    "css_rules": 72,
+    "kpi_cards": 6,
+    "status": "已登录：admin",
+    "features": 6
+  },
+  "shots": [
+    "01_orch_gate1_srs.png",
+    "02_orch_gate2_design.png",
+    "03_orch_gate3_delivery.png",
+    "04_orch_converged.png",
+    "05_orch_test_dashboard.png",
+    "06_orch_artifacts.png",
+    "07_app_login.png",
+    "08_app_overview.png",
+    "09_app_activity.png",
+    "10_app_registration.png",
+    "11_app_checkin.png",
+    "12_app_notification.png",
+    "13_app_statistics.png",
+    "14_app_visualizations.png"
+  ]
+}
